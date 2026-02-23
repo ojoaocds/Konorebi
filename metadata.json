@@ -1,0 +1,7 @@
+{
+  "name": "Komorebi - Alta Gastronomia Japonesa",
+  "description": "Landing page de luxo para o restaurante japonês Komorebi, unindo tradição zen e sofisticação moderna.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

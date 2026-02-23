@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Noto+Serif+JP:wght@200;300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-jp: "Noto Serif JP", serif;
+  --font-elegant: "Cormorant Garamond", serif;
+
+  --color-imperial-red: #8B0000;
+  --color-imperial-red-dark: #660000;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F1E5AC;
+  --color-zen-white: #FAFAF8;
+  --color-zen-creme: #F5F5F3;
+  --color-zen-black: #0A0A0A;
+  --color-moss-green: #4A5D4A;
+  --color-indigo-deep: #1B263B;
+  --color-washi-beige: #E8E4DB;
+}
+
+@layer base {
+  body {
+    @apply bg-zen-white text-zen-black font-sans antialiased;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+.japanese-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.washi-texture {
+  background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+}
+
+.seigaiha-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24' viewBox='0 0 40 24'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M20 22a18 18 0 0 1-18-18h2a16 16 0 0 0 16 16 16 16 0 0 0 16-16h2a18 18 0 0 1-18 18zm0-4a14 14 0 0 1-14-14h2a12 12 0 0 0 12 12 12 12 0 0 0 12-12h2a14 14 0 0 1-14 14zm0-4a10 10 0 0 1-10-10h2a8 8 0 0 0 8 8 8 8 0 0 0 8-8h2a10 10 0 0 1-10 10zm0-4a6 6 0 0 1-6-6h2a4 4 0 0 0 4 4 4 4 0 0 0 4-4h2a6 6 0 0 1-6 6zm0-4a2 2 0 0 1-2-2h2a2 2 0 0 1 2 2z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.fade-in-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.fade-in-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-zen-white;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gold/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gold/50;
+}
+
+img {
+  @apply bg-zen-creme;
+  color: transparent;
+}
+
+img:not([src]), img[src=""] {
+  @apply opacity-0;
+}
